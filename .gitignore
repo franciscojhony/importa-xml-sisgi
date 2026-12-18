@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Configurações locais com possíveis senhas
+.env
+
+# Anotações pessoais (contêm caminhos do computador)
+conversas/
+
+# Notas fiscais e registro de envio (dados reais)
+*.xml
+sisgi_importados.txt

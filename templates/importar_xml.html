@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block titulo %}Importar XML{% endblock %}
+
+{% block estilos %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/importar_xml.css') }}">
+{% endblock %}
+
+{% block conteudo %}
+<div class="importar">
+  <h1>Importar XML no SISGI</h1>
+
+  <div class="card">
+    <h3>1. Arquivos XML</h3>
+    <div id="iDrop" class="drop" tabindex="0" role="button">
+      <b>Clique para escolher</b> ou arraste os XMLs aqui<br>
+      <small>.xml — pode escolher vários de uma vez</small>
+    </div>
+    <input id="iFiles" type="file" accept=".xml,text/xml" multiple class="hidden">
+    <div id="iFilesInfo" class="file-ok hidden">
+      <div><b id="iFilesNome"></b><br><small id="iFilesMeta"></small></div>
+      <button id="iFilesMais" type="button">Adicionar</button>
+    </div>
+    <div class="hint hidden" id="iEnviando">Copiando os XMLs…</div>
+
+    <label for="iPasta" class="mt">Pasta dos XMLs (os enviados acima são copiados para ela)</label>
+    <div class="pathrow">
+      <input id="iPasta" type="text" placeholder="Vazio = xmls_importar_sisgi, na sua pasta de usuário">
+      <button id="btnIPasta" type="button">Procurar…</button>
+    </div>
+    <div class="hint">O programa lê a data de emissão de cada XML e envia agrupando por mês (o SISGI só aceita notas do mês de competência). O que já foi enviado fica registrado no arquivo sisgi_importados.txt, nessa pasta.</div>
+  </div>
+
+  <div class="card">
+    <h3>2. Filtros</h3>
+    <div class="filtros">
+      <div><label for="iMes">Mês de competência (opcional)</label><input id="iMes" type="month"></div>
+      <div><label for="iLimite">Limite de arquivos (opcional)</label><input id="iLimite" type="number" min="1" placeholder="ex.: 40 para testar"></div>
+    </div>
+    <div class="hint">Vazio = importa todos os meses e todos os arquivos pendentes.</div>
+  </div>
+
+  <div class="card">
+    <h3>3. Sistema SISGI</h3>
+    <div class="filtros url">
+      <div><label for="iUrl">Endereço da lista de despesas</label><input id="iUrl" type="text" value="{{ url_sisgi }}" placeholder="Digite aqui o endereço do sistema (http://...)"></div>
+      <div><label for="iLote">Arquivos por lote (máx. 20)</label><input id="iLote" type="number" min="1" max="20" value="20"></div>
+    </div>
+    <label class="chk mt"><input id="iReenviar" type="checkbox"> Reenviar também os já enviados</label>
+    <div class="hint">Informe o endereço completo, começando com http:// ou https://. Confira se é o de homologação ou o de produção.</div>
+  </div>
+
+  <div class="notice">
+    Ao executar, uma <b>janela do Google Chrome</b> abre no SISGI. <b>Faça o login você mesmo</b> nela — o programa continua sozinho quando a lista de despesas aparecer (até 5 minutos).
+    Ao final, um aviso aparece no Chrome: clique em OK (ou em Parar aqui) para fechá-lo.
+  </div>
+  <div class="err-box" id="iErro" role="alert"></div>
+  <div class="actions">
+    <button id="iRun" class="primary" type="button">▶ Importar</button>
+    <button id="iStop" class="danger hidden" type="button">■ Parar</button>
+    <label class="chk"><input id="iSimular" type="checkbox"> Apenas simular (mostra o plano, sem abrir o Chrome nem enviar)</label>
+  </div>
+
+  <section id="iProg" class="hidden">
+    <h2>Andamento da importação</h2>
+    <span class="pill" id="iStatus">—</span>
+    <div class="bar"><div id="iBarra"></div></div>
+    <div class="stats">
+      <div class="stat"><b id="iProc">0</b><span>processados / <span id="iTotal">0</span></span></div>
+      <div class="stat k"><b id="iOk">0</b><span>enviados</span></div>
+      <div class="stat"><b id="iEx">0</b><span>já enviados antes</span></div>
+      <div class="stat"><b id="iInv">0</b><span>sem data de emissão</span></div>
+      <div class="stat f"><b id="iFal">0</b><span>com erro</span></div>
+      <div class="stat"><b id="iTempo">0:00</b><span>tempo decorrido</span></div>
+    </div>
+    <div class="console" id="iConsole" aria-live="polite"></div>
+    <div class="fails hidden" id="iFailsBox">
+      <b>Arquivos com erro</b> — execute de novo para tentar só os que não foram registrados.
+      <table>
+        <thead><tr><th>Mês</th><th>Arquivo</th><th>Erro</th></tr></thead>
+        <tbody id="iFailsBody"></tbody>
+      </table>
+    </div>
+    <button id="iAbrir" type="button" class="hidden">📂 Abrir pasta dos XMLs</button>
+  </section>
+
+  <div class="modal" id="modalPasta" role="dialog" aria-modal="true" aria-label="Escolher pasta">
+    <div class="dlg">
+      <div class="dlg-topo">Escolher pasta</div>
+      <div class="dlg-atual" id="mCur"></div>
+      <div class="dlg-corpo">
+        <div class="dlg-atalhos" id="mSide"></div>
+        <div class="dlg-lista" id="mList"></div>
+      </div>
+      <div class="dlg-botoes">
+        <button id="mUp" type="button">⬆ Subir</button>
+        <button id="mNew" type="button">+ Nova pasta</button>
+        <span class="espaco"></span>
+        <button id="mCancel" type="button">Cancelar</button>
+        <button id="mOk" type="button" class="primary">Usar esta pasta</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/importar_xml.js') }}"></script>
+{% endblock %}

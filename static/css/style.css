@@ -1,0 +1,108 @@
+:root { --largura-menu: 270px; }
+:root.menu-recolhido { --largura-menu: 76px; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--largura-menu) minmax(0, 1fr);
+  transition: grid-template-columns 0.25s ease;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "lateral header"
+    "lateral conteudo"
+    "lateral footer";
+  font-family: Arial, sans-serif;
+}
+
+.header   { grid-area: header;   background: #003366; color: white; padding: 0 20px; }
+.header h3 { font-size: 17px; }
+
+.conteudo { grid-area: conteudo; padding: 20px; }
+.footer   { grid-area: footer;   background: #003366; color: white; padding: 10px; text-align: center; }
+
+/* Menu lateral */
+.lateral {
+  grid-area: lateral;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+  background: #003366;
+  color: white;
+}
+
+.lateral-topo      { position: relative; box-sizing: border-box; min-height: 96px; padding: 24px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+.lateral-marca     { display: flex; flex-direction: column; white-space: nowrap; }
+.lateral-titulo    { font-size: 20px; font-weight: bold; }
+.lateral-subtitulo { font-size: 12px; color: #b7cfe4; }
+
+.botao-menu {
+  position: absolute;
+  top: 15px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid #5b9bd5;
+  border-radius: 50%;
+  background: white;
+  color: #003366;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+.botao-menu:hover { background: #ffd34d; }
+.seta             { display: inline-block; transition: transform 0.25s ease; }
+
+.lateral a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lateral a:hover { background: rgba(255, 255, 255, 0.08); }
+.lateral a.ativo { background: rgba(255, 255, 255, 0.16); font-weight: bold; }
+
+.icone {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Logo em texto (mesma do site astecvirtual) */
+.lateral-logo     { display: flex; align-items: center; gap: 12px; margin: auto auto 0; padding: 24px 0; white-space: nowrap; }
+.lateral-logo svg { flex: none; width: 30px; height: 30px; fill: #2dd4bf; }
+.logo-texto       { display: flex; flex-direction: column; font-family: 'IBM Plex Mono', Consolas, monospace; line-height: 1.1; }
+.logo-nome        { font-size: 18.4px; font-weight: 500; }
+.logo-nome b      { font-weight: 500; color: #2dd4bf; }
+.logo-slogan      { margin-top: 3px; color: #b7cfe4; font-size: 10px; letter-spacing: 0.032em; text-transform: uppercase; }
+
+/* Menu recolhido: mostra só os ícones */
+.menu-recolhido .lateral-marca,
+.menu-recolhido .lateral .texto,
+.menu-recolhido .lateral-logo { display: none; }
+.menu-recolhido .lateral a    { justify-content: center; }
+.menu-recolhido .botao-menu   { right: 21px; }
+.menu-recolhido .seta         { transform: rotate(180deg); }
+
+/* Formulário */
+.formulario { display: flex; flex-direction: column; gap: 8px; max-width: 400px; }
+.formulario input,
+.formulario textarea { padding: 8px; border: 1px solid #ccc; border-radius: 4px; font: inherit; }
+.formulario button { padding: 10px; border: none; border-radius: 4px; background: #336699; color: white; font: inherit; cursor: pointer; }
+.formulario button:hover { background: #285580; }
+.sucesso { padding: 12px; border-radius: 4px; background: #d4edda; color: #155724; }

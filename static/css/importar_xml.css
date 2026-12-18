@@ -1,0 +1,103 @@
+/* Estilos só da página "Importar XML". Tudo começa com .importar para não afetar as outras páginas. */
+.importar {
+  --brand: #003366; --brand-dark: #00264d; --brand-light: #336699; --accent: #f0932b;
+  --text: #101418; --text-2: #5b6672; --text-3: #6b7683; --border: #dde4ec;
+  --ok: #13803f; --ok-bg: #e6f5ec; --warn: #a15c00; --warn-bg: #fff3de;
+  --err: #c2271d; --err-bg: #fdeaea; --info-bg: #eaf1fd;
+  --sombra: 0 2px 8px rgba(0, 51, 102, 0.08);
+  max-width: 1200px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.importar * { box-sizing: border-box; }
+.importar .hidden { display: none !important; }
+.importar h1 { margin: 0 0 20px; color: var(--brand); font-size: 24px; }
+.importar h2 { margin: 36px 0 16px; color: var(--brand); font-size: 20px; }
+
+/* Cartões */
+.importar .card { margin-bottom: 18px; padding: 22px; border: 1px solid var(--border); border-left: 4px solid var(--brand); border-radius: 10px; background: white; box-shadow: var(--sombra); }
+.importar .card:focus-within { border-left-color: var(--accent); }
+.importar .card h3 { margin: 0 0 14px; color: var(--brand-dark); font-size: 17px; }
+
+/* Campos e botões */
+.importar label { display: block; margin-bottom: 4px; color: var(--text-2); font-size: 13px; font-weight: bold; }
+.importar input[type=text],
+.importar input[type=number],
+.importar input[type=month] { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: white; color: var(--text); font: inherit; }
+.importar input:focus,
+.importar button:focus-visible,
+.importar .drop:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 1px; }
+.importar .hint { margin-top: 8px; color: var(--text-3); font-size: 13px; }
+.importar .mt { margin-top: 14px; }
+.importar button { padding: 10px 18px; border: 1px solid var(--border); border-radius: 8px; background: white; color: var(--brand); font: inherit; font-weight: bold; cursor: pointer; }
+.importar button:hover:not(:disabled) { border-color: var(--brand); }
+.importar button:disabled { opacity: 0.5; cursor: not-allowed; }
+.importar button.primary { border-color: var(--brand); background: var(--brand); color: white; }
+.importar button.primary:hover:not(:disabled) { background: var(--brand-light); }
+.importar button.danger { border-color: var(--err); background: var(--err); color: white; }
+.importar .chk { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-size: 14px; font-weight: normal; }
+.importar .filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.importar .filtros.url { grid-template-columns: 3fr 1fr; }
+.importar .pathrow { display: flex; gap: 8px; }
+.importar .pathrow input { flex: 1; min-width: 0; }
+.importar .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.importar .actions label { margin: 0; }
+
+/* Área "clique ou arraste" */
+.importar .drop { padding: 26px 14px; border: 2px dashed #b9c6d4; border-radius: 10px; color: var(--text-2); text-align: center; cursor: pointer; }
+.importar .drop:hover,
+.importar .drop.over { border-color: var(--accent); background: #fff8ee; }
+.importar .drop b { color: var(--brand); }
+.importar .file-ok { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 8px; background: var(--ok-bg); }
+.importar .file-ok small { color: var(--text-2); }
+
+/* Avisos */
+.importar .notice { margin-bottom: 16px; padding: 12px 16px; border-left: 4px solid var(--brand-light); border-radius: 8px; background: var(--info-bg); color: var(--text-2); font-size: 14px; }
+.importar .err-box { display: none; margin-bottom: 14px; padding: 10px 14px; border-radius: 8px; background: var(--err-bg); color: var(--err); font-weight: bold; }
+
+/* Andamento */
+.importar .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--info-bg); color: var(--brand); font-size: 13px; font-weight: bold; }
+.importar .pill.ok   { background: var(--ok-bg);   color: var(--ok); }
+.importar .pill.warn { background: var(--warn-bg); color: var(--warn); }
+.importar .pill.err  { background: var(--err-bg);  color: var(--err); }
+.importar .bar { height: 10px; margin: 14px 0 20px; overflow: hidden; border-radius: 99px; background: var(--border); }
+.importar .bar > div { width: 0; height: 100%; background: var(--brand-light); transition: width 0.4s; }
+.importar .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.importar .stat { padding: 12px 14px; border: 1px solid var(--border); border-left: 4px solid var(--brand); border-radius: 10px; box-shadow: var(--sombra); }
+.importar .stat b { display: block; color: var(--brand-dark); font-size: 24px; line-height: 1.2; }
+.importar .stat b + span { color: var(--text-2); font-size: 13px; }
+.importar .stat.k { border-left-color: var(--ok); }
+.importar .stat.k b { color: var(--ok); }
+.importar .stat.f { border-left-color: var(--err); }
+.importar .stat.f b { color: var(--err); }
+.importar .console { height: 280px; margin-bottom: 18px; padding: 14px 16px; overflow: auto; border-radius: 10px; background: #0f1b2b; color: #d7dee9; font: 12.5px/1.6 Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.importar .console .ok    { color: #5fd68f; }
+.importar .console .erro  { color: #ff8b82; }
+.importar .console .aviso { color: #f6c667; }
+.importar .console .t     { margin-right: 8px; opacity: 0.6; }
+.importar .fails { margin-bottom: 18px; color: var(--text-2); font-size: 14px; }
+.importar .fails table { width: 100%; margin-top: 8px; border-collapse: collapse; }
+.importar .fails th,
+.importar .fails td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; word-break: break-word; }
+
+/* Janela para escolher a pasta */
+.importar .modal { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 38, 77, 0.55); }
+.importar .modal.on { display: flex; }
+.importar .dlg { display: flex; flex-direction: column; width: min(660px, 100%); max-height: 86vh; overflow: hidden; border-radius: 12px; background: white; }
+.importar .dlg-topo { padding: 14px 22px; background: var(--brand); color: white; font-weight: bold; }
+.importar .dlg-atual { padding: 10px 22px; border-bottom: 1px solid var(--border); color: var(--text-2); font-size: 13px; word-break: break-all; }
+.importar .dlg-corpo { display: flex; flex: 1; min-height: 240px; overflow: hidden; }
+.importar .dlg-atalhos { width: 150px; padding: 8px; overflow: auto; border-right: 1px solid var(--border); background: #f4f7fb; font-size: 13px; }
+.importar .dlg-lista { flex: 1; padding: 8px; overflow: auto; font-size: 14px; }
+.importar .item { padding: 7px 10px; border-radius: 6px; cursor: pointer; word-break: break-all; }
+.importar .item:hover { background: var(--info-bg); }
+.importar .dlg-botoes { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 22px; border-top: 1px solid var(--border); }
+.importar .dlg-botoes .espaco { flex: 1; }
+
+@media (max-width: 720px) {
+  .importar .filtros,
+  .importar .filtros.url { grid-template-columns: 1fr; }
+  .importar .pathrow { flex-wrap: wrap; }
+  .importar .pathrow input { flex-basis: 100%; }
+}

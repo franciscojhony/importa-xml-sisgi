@@ -1,0 +1,41 @@
+<aside class="lateral">
+  <div class="lateral-topo">
+    <div class="lateral-marca">
+      <span class="lateral-titulo">SAGR</span>
+      <span class="lateral-subtitulo">Secretaria Adjunta de Gestão Regional</span>
+    </div>
+    <button type="button" class="botao-menu" id="botaoMenu" title="Recolher/expandir menu" aria-label="Recolher/expandir menu">
+      <span class="seta">&#10094;</span>
+    </button>
+  </div>
+
+  <nav>
+    <a href="{{ url_for('home') }}" class="{{ 'ativo' if request.endpoint == 'home' }}" title="Início">
+      <svg class="icone" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-6h5v6"/></svg>
+      <span class="texto">Início</span>
+    </a>
+
+    <a href="{{ url_for('importarxml') }}" class="{{ 'ativo' if request.endpoint == 'importarxml' }}" title="Importar XML">
+      <svg class="icone" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 20h16"/></svg>
+      <span class="texto">Importar XML</span>
+    </a>
+
+    <a href="{{ url_for('sobre') }}" class="{{ 'ativo' if request.endpoint == 'sobre' }}" title="Sobre">
+      <svg class="icone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.8 2.8 0 0 1 5.4.9c0 1.9-2.6 2.1-2.6 3.6"/><line x1="12" y1="17" x2="12" y2="17.01"/></svg>
+      <span class="texto">Teste</span>
+    </a>
+
+    <a href="{{ url_for('contato') }}" class="{{ 'ativo' if request.endpoint == 'contato' }}" title="Contato">
+      <svg class="icone" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+      <span class="texto">Contato</span>
+    </a>
+  </nav>
+
+  <div class="lateral-logo">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="17" width="6" height="12" rx="1"/><rect x="12" y="10" width="6" height="19" rx="1"/><rect x="23" y="2" width="6" height="27" rx="1"/></svg>
+    <span class="logo-texto">
+      <span class="logo-nome">astec<b>virtual</b></span>
+      <span class="logo-slogan">Inteligência em dados</span>
+    </span>
+  </div>
+</aside>

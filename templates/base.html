@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Meu Sistema{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block estilos %}{% endblock %}
+  <script>
+    // Aplica o menu recolhido antes de desenhar a tela, para ela não "piscar"
+    if (localStorage.getItem("menu_recolhido") === "1") {
+      document.documentElement.classList.add("menu-recolhido");
+    }
+  </script>
+</head>
+<body>
+  {% include "partes/header.html" %}
+  {% include "partes/lateral.html" %}
+
+  <main class="conteudo">
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  {% include "partes/footer.html" %}
+  <script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
