@@ -98,6 +98,7 @@ body {
 .menu-recolhido .lateral a    { justify-content: center; }
 .menu-recolhido .botao-menu   { right: 21px; }
 .menu-recolhido .seta         { transform: rotate(180deg); }
+.menu-recolhido .lateral      { cursor: pointer; }  /* clicar no menu recolhido reabre */
 
 /* Formulário */
 .formulario { display: flex; flex-direction: column; gap: 8px; max-width: 400px; }
@@ -106,3 +107,32 @@ body {
 .formulario button { padding: 10px; border: none; border-radius: 4px; background: #336699; color: white; font: inherit; cursor: pointer; }
 .formulario button:hover { background: #285580; }
 .sucesso { padding: 12px; border-radius: 4px; background: #d4edda; color: #155724; }
+
+/* Celular: o menu fica só com os ícones e abre por cima do conteúdo */
+@media (max-width: 760px) {
+  :root, :root.menu-recolhido { --largura-menu: 60px; }
+
+  .lateral { z-index: 20; width: var(--largura-menu); transition: width 0.25s ease, box-shadow 0.25s ease; }
+  .lateral-topo { min-height: 64px; padding: 14px 8px; }
+  .lateral-marca,
+  .lateral .texto,
+  .lateral-logo { display: none; }
+  .lateral a { justify-content: center; padding: 14px 8px; }
+  .botao-menu { top: 15px; right: 13px; }
+  .seta { transform: rotate(180deg); }
+  .lateral { cursor: pointer; }
+
+  :root.menu-aberto .lateral { cursor: default; width: min(270px, 85vw); box-shadow: 4px 0 24px rgba(0, 0, 0, 0.35); }
+  :root.menu-aberto .lateral-topo { padding: 24px 12px; }
+  :root.menu-aberto .lateral-marca { display: flex; }
+  :root.menu-aberto .lateral .texto { display: inline; }
+  :root.menu-aberto .lateral-logo { display: flex; }
+  :root.menu-aberto .lateral a { justify-content: flex-start; padding: 13px 14px; }
+  :root.menu-aberto .botao-menu { right: 10px; }
+  :root.menu-aberto .seta { transform: none; }
+
+  .header { padding: 0 14px; }
+  .header h3 { font-size: 14px; }
+  .conteudo { padding: 14px; }
+  .footer { font-size: 13px; }
+}

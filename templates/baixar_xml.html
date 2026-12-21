@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block titulo %}Baixar XML{% endblock %}
+
+{% block estilos %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/importar_xml.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/baixar_xml.css') }}">
+{% endblock %}
+
+{% block conteudo %}
+<div class="importar baixar">
+  <h1>Baixar XML pela chave de acesso</h1>
+
+  <div class="card">
+    <h3>1. Planilha</h3>
+    <div id="bDrop" class="drop" tabindex="0" role="button">
+      <b>Clique para escolher</b> ou arraste o arquivo aqui<br>
+      <small>.xlsx, .xlsm ou .csv</small>
+    </div>
+    <input id="bArquivo" type="file" accept=".xlsx,.xlsm,.csv" class="hidden">
+    <div id="bPlanInfo" class="hidden">
+      <div class="file-ok">
+        <div><b id="bPlanNome"></b><br><small id="bPlanMeta"></small></div>
+        <button id="bTrocar" type="button">Trocar</button>
+      </div>
+      <label for="bColuna" class="mt">Coluna da chave de acesso (44 dígitos)</label>
+      <select id="bColuna"></select>
+      <div class="hint" id="bColInfo"></div>
+    </div>
+    <div class="hint hidden" id="bLendo">Lendo a planilha… planilhas grandes podem levar alguns segundos.</div>
+  </div>
+
+  <div class="card">
+    <h3>2. Linhas a processar</h3>
+    <div class="filtros">
+      <div><label for="bInicio">Linha inicial</label><input id="bInicio" type="number" min="1" value="1"></div>
+      <div><label for="bFim">Linha final</label><input id="bFim" type="number" min="1" placeholder="até o fim"></div>
+    </div>
+    <div class="hint" id="bResumo">A linha 1 é a primeira nota (o cabeçalho não conta). A linha final é incluída. Rode em lotes pequenos (ex.: 1–50, depois 51–100) para evitar bloqueio do site.</div>
+  </div>
+
+  <div class="card">
+    <h3>3. Pasta de destino</h3>
+    <div class="pathrow">
+      <input id="bPasta" type="text" placeholder="Caminho da pasta">
+      <button id="btnBPasta" type="button">Procurar…</button>
+    </div>
+    <div class="hint">A pasta é criada se não existir. Notas já baixadas nela (&lt;chave&gt;.xml) são puladas. Depois, use a mesma pasta na página Importar XML.</div>
+  </div>
+
+  <details class="card avancadas">
+    <summary>Opções avançadas (pausas entre as notas)</summary>
+    <div class="filtros3 mt">
+      <div><label for="oPmin">Pausa entre notas — mín. (s)</label><input id="oPmin" type="number" min="0" value="5"></div>
+      <div><label for="oPmax">Pausa entre notas — máx. (s)</label><input id="oPmax" type="number" min="0" value="9"></div>
+      <div><label for="oLote">Pausa longa a cada N notas</label><input id="oLote" type="number" min="0" value="10"></div>
+      <div><label for="oLmin">Pausa longa — mín. (s)</label><input id="oLmin" type="number" min="0" value="30"></div>
+      <div><label for="oLmax">Pausa longa — máx. (s)</label><input id="oLmax" type="number" min="0" value="60"></div>
+      <div><label for="oTmax">Tempo máx. do download (s)</label><input id="oTmax" type="number" min="5" value="40"></div>
+    </div>
+  </details>
+
+  <div class="notice">
+    Ao executar, uma <b>janela do Google Chrome</b> abre sozinha no site consultadanfe.com. Não a feche e evite usá-la.
+    Se aparecer a verificação anti-robô (Cloudflare), resolva você mesmo na janela — o programa continua depois.
+    <br>O site gratuito só entrega notas recentes (cerca de 3 meses) e limita a quantidade por dia.
+  </div>
+  <div class="err-box" id="bErro" role="alert"></div>
+  <div class="actions">
+    <button id="bRun" class="primary" type="button">▶ Baixar</button>
+    <button id="bStop" class="danger hidden" type="button">■ Parar</button>
+    <label class="chk"><input id="bSimular" type="checkbox"> Apenas simular (não abre o Chrome nem baixa)</label>
+  </div>
+
+  <section id="bProg" class="hidden">
+    <h2>Andamento do download</h2>
+    <span class="pill" id="bStatus">—</span>
+    <div class="bar"><div id="bBarra"></div></div>
+    <div class="stats">
+      <div class="stat"><b id="bProc">0</b><span>processadas / <span id="bTotal">0</span></span></div>
+      <div class="stat k"><b id="bOk">0</b><span>baixadas</span></div>
+      <div class="stat"><b id="bEx">0</b><span>já existiam</span></div>
+      <div class="stat"><b id="bInv">0</b><span>chaves inválidas</span></div>
+      <div class="stat f"><b id="bFal">0</b><span>falhas</span></div>
+      <div class="stat"><b id="bTempo">0:00</b><span>tempo decorrido</span></div>
+    </div>
+    <div class="console" id="bConsole" aria-live="polite"></div>
+    <div class="fails hidden" id="bFailsBox">
+      <b>Chaves que falharam</b> — execute de novo o mesmo intervalo para tentar só essas.
+      <table>
+        <thead><tr><th>Linha</th><th>Chave</th><th>Erro</th></tr></thead>
+        <tbody id="bFailsBody"></tbody>
+      </table>
+      <p><button id="bCopiar" type="button">Copiar chaves</button></p>
+    </div>
+    <button id="bAbrir" type="button" class="hidden">📂 Abrir pasta dos XMLs</button>
+  </section>
+
+  <div class="modal" id="modalPasta" role="dialog" aria-modal="true" aria-label="Escolher pasta">
+    <div class="dlg">
+      <div class="dlg-topo">Escolher pasta</div>
+      <div class="dlg-atual" id="mCur"></div>
+      <div class="dlg-corpo">
+        <div class="dlg-atalhos" id="mSide"></div>
+        <div class="dlg-lista" id="mList"></div>
+      </div>
+      <div class="dlg-botoes">
+        <button id="mUp" type="button">⬆ Subir</button>
+        <button id="mNew" type="button">+ Nova pasta</button>
+        <span class="espaco"></span>
+        <button id="mCancel" type="button">Cancelar</button>
+        <button id="mOk" type="button" class="primary">Usar esta pasta</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/baixar_xml.js') }}"></script>
+{% endblock %}

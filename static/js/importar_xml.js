@@ -87,8 +87,32 @@
     } catch (e) { alert(e.message); }
   }
   const fecharSeletor = () => $("modalPasta").classList.remove("on");
+  document.addEventListener("keydown", e => {  // Esc fecha a janela de pastas
+    if (e.key === "Escape" && $("modalPasta").classList.contains("on")) fecharSeletor();
+  });
 
-  $("btnIPasta").onclick = () => { $("modalPasta").classList.add("on"); navegar($("iPasta").value); };
+  const abrirJanelaPropria = () => { $("modalPasta").classList.add("on"); navegar($("iPasta").value); };
+
+  // Procurar…: abre a janela "Selecionar pasta" do Windows; se ela não abrir, usa a janela própria
+  $("btnIPasta").onclick = async () => {
+    const botao = $("btnIPasta");
+    botao.disabled = true;
+    try {
+      const r = await fetch("/api/pastas/escolher", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({  // inicial = pasta do campo; x, y = onde está o navegador (para abrir no mesmo monitor)
+          inicial: $("iPasta").value,
+          x: Math.round(window.screenX + window.outerWidth / 2 - 300),
+          y: Math.round(window.screenY + window.outerHeight / 4)
+        })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 409) return mostrarErro(d.erro);
+      if (!r.ok) return abrirJanelaPropria();
+      if (d.path) { $("iPasta").value = d.path; guardar("pasta", d.path); }
+    } catch (e) { abrirJanelaPropria(); }
+    finally { botao.disabled = false; }
+  };
   $("mUp").onclick = () => pastaPai && navegar(pastaPai);
   $("mCancel").onclick = fecharSeletor;
   $("mOk").onclick = () => { $("iPasta").value = pastaAtual; guardar("pasta", pastaAtual); fecharSeletor(); };
@@ -193,7 +217,9 @@
 
   /* ---------- Ao abrir a página ---------- */
   (async () => {
-    $("iPasta").value = ler("pasta") || "";
+    let pastaDownload = "";
+    try { pastaDownload = localStorage.getItem("baixar_pasta") || ""; } catch (e) {}
+    $("iPasta").value = ler("pasta") || pastaDownload;  // sem pasta salva: a da página Baixar XML
     $("iUrl").value = ler("url") || $("iUrl").value;  // o endereço padrão vem do Flask
     try {  // reata a uma importação em andamento (ex.: página recarregada)
       const d = await api("/api/sisgi/status");

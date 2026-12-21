@@ -12,3 +12,11 @@ conversas/
 # Notas fiscais e registro de envio (dados reais)
 *.xml
 sisgi_importados.txt
+
+# Relatórios da categorização (dados reais das notas) e cópias temporárias da planilha
+relatorios_categorizacao/
+~$*.xlsx
+.tmp_*.xlsx
+
+# Planilha de teste com notas fiscais reais
+notas-fiscais-teste.xlsx

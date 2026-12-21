@@ -54,10 +54,12 @@ class Job:
 
 
 IMP = Job()
+TRABALHOS = [IMP]  # outros módulos (download, categorização) acrescentam o seu Job aqui
 
 
 def ocupado():
-    return IMP.status in ("rodando", "parando")
+    """Só uma automação do Chrome por vez (download, importação ou categorização)."""
+    return any(j.status in ("rodando", "parando") for j in TRABALHOS)
 
 
 def logi(msg, nivel="info"):
@@ -116,6 +118,77 @@ def api_pasta_nova():
     except OSError as e:
         return jsonify(erro=f"Não foi possível criar a pasta: {e}"), 400
     return jsonify(path=str(novo))
+
+
+_JANELA_PASTA = threading.Lock()  # uma janela "Selecionar pasta" por vez
+
+
+def trazer_para_frente(raiz):
+    """Dá o foco do teclado à janelinha do Tk (e, com ela, à janela de pasta que vai abrir).
+    O Windows não deixa um programa em segundo plano tomar o foco; o jeito aceito é ligar-se
+    por um instante à janela que está na frente (o navegador) e pedir o foco de lá.
+    Sem isso a janela aparece, mas o teclado (Esc, Enter) continua no navegador."""
+    if not sys.platform.startswith("win"):
+        return
+    try:
+        import ctypes
+        user32, kernel32 = ctypes.windll.user32, ctypes.windll.kernel32
+        janela = int(raiz.wm_frame(), 16)
+        da_frente = user32.GetWindowThreadProcessId(user32.GetForegroundWindow(), None)
+        esta = kernel32.GetCurrentThreadId()
+        ligou = da_frente and da_frente != esta and user32.AttachThreadInput(esta, da_frente, True)
+        try:
+            user32.BringWindowToTop(janela)
+            user32.SetForegroundWindow(janela)
+        finally:
+            if ligou:
+                user32.AttachThreadInput(esta, da_frente, False)
+    except Exception:  # noqa: BLE001  (sem o foco, a janela funciona com o mouse)
+        pass
+
+
+@importacao.post("/pastas/escolher")
+def api_pasta_escolher():
+    """Abre a janela "Selecionar pasta" do Windows (funciona porque o Flask roda neste computador).
+    Devolve {"path": caminho} ou {"path": ""} se a pessoa cancelar. Se a janela não puder abrir,
+    responde com erro e a página usa a janela própria (rota /pastas)."""
+    if not _JANELA_PASTA.acquire(blocking=False):
+        return jsonify(erro="A janela de escolher pasta já está aberta (pode estar atrás do navegador)."), 409
+    try:
+        import tkinter
+        from tkinter import filedialog
+
+        dados = request.get_json(silent=True) or {}
+        inicial = (dados.get("inicial") or "").strip()
+        inicial = os.path.expanduser(inicial) if inicial else str(Path.home())
+        while inicial and not os.path.isdir(inicial) and os.path.dirname(inicial) != inicial:
+            inicial = os.path.dirname(inicial)  # a pasta ainda não existe: começa pela mais próxima
+
+        raiz = tkinter.Tk()
+        try:
+            # A janela do Windows abre junto da janela "dona". Em vez de ocultar a janelinha vazia
+            # do Tk (oculta, ela fica no canto do monitor principal), ela fica invisível em cima
+            # do navegador, para a janela de pasta abrir no mesmo monitor.
+            raiz.overrideredirect(True)          # sem barra de título
+            raiz.attributes("-alpha", 0.0)       # transparente
+            raiz.attributes("-topmost", True)    # tenta abrir na frente do navegador
+            try:
+                x, y = int(dados.get("x")), int(dados.get("y"))
+                raiz.geometry(f"1x1+{x}+{y}")
+            except (TypeError, ValueError):
+                raiz.geometry("1x1+0+0")
+            raiz.update()
+            trazer_para_frente(raiz)
+            raiz.focus_force()
+            escolhida = filedialog.askdirectory(parent=raiz, initialdir=inicial or None,
+                                                title="Escolha a pasta", mustexist=False)
+        finally:
+            raiz.destroy()
+    except Exception as e:  # noqa: BLE001
+        return jsonify(erro=f"Não foi possível abrir a janela do Windows: {e}"), 500
+    finally:
+        _JANELA_PASTA.release()
+    return jsonify(path=os.path.normpath(escolhida) if escolhida else "")
 
 
 @importacao.post("/abrir-pasta")

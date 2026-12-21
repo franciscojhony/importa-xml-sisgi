@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block titulo %}Categorizar no SISGI{% endblock %}
+
+{% block estilos %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/importar_xml.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/categorizar.css') }}">
+{% endblock %}
+
+{% block conteudo %}
+<div class="importar categorizar">
+  <h1>Categorizar despesas no SISGI</h1>
+
+  <div class="card">
+    <h3>1. Planilha de palavras-chave</h3>
+    <div class="planrow">
+      <div class="file-ok">
+        <div><b>categorias_despesas.xlsx</b><br><small id="cFileMeta">na pasta do programa</small></div>
+      </div>
+      <button id="cAbrirPlan" type="button">📝 Abrir no Excel</button>
+      <button id="cConferir" type="button">✔ Conferir</button>
+    </div>
+    <div class="hint" id="cPlanInfo">Cada linha diz: se a descrição tiver esta palavra, use esta categoria e subcategoria. Edite no Excel, salve e feche antes de executar.</div>
+
+    <label for="cTeste" class="mt">Testar uma descrição</label>
+    <div class="pathrow">
+      <input id="cTeste" type="text" placeholder="ex.: PAPEL HIGIENICO FOLHA DUPLA 30M">
+      <button id="cTestar" type="button">Testar</button>
+    </div>
+    <div class="hint" id="cTesteRes"></div>
+
+    <h4 class="mt">➕ Nova palavra-chave <small>(grava uma linha no fim da planilha)</small></h4>
+    <div class="novaregra">
+      <div><label for="cNovaPalavra">Palavra-chave</label><input id="cNovaPalavra" type="text" placeholder="ex.: MUSC BOVINO"></div>
+      <div><label for="cNovaCat">Categoria</label><select id="cNovaCat"><option value="">— escolha —</option></select></div>
+      <div><label for="cNovaSub">Subcategoria</label><select id="cNovaSub" disabled><option value="">— escolha a categoria —</option></select></div>
+    </div>
+    <div class="pathrow mt">
+      <input id="cNovaObs" type="text" placeholder="Observação (opcional): ex.: corrigido com a nutrição" aria-label="Observação">
+      <button id="cNovaAdd" type="button" class="primary">Adicionar</button>
+    </div>
+    <div class="hint" id="cNovaRes">A planilha precisa estar <b>fechada no Excel</b>. Use * no fim para aceitar o começo da palavra (ex.: DETERG*).</div>
+  </div>
+
+  <div class="card">
+    <h3 class="com-botao">2. Quais itens
+      <button id="cAjudaItens" type="button" class="btn-ajuda" title="O que cada opção faz">❓ Ajuda</button>
+    </h3>
+    <label for="cFiltro">Itens do SISGI</label>
+    <select id="cFiltro">
+      <option value="sem">Sem categoria</option>
+      <option value="sem_sub">Sem subcategoria (completa a subcategoria)</option>
+      <option value="sugerida">Sugeridas pelo SISGI (confirma ou corrige a subcategoria, se a categoria for a mesma)</option>
+      <option value="todas">Corrigir todos os itens (a planilha prevalece, inclusive nos já conferidos)</option>
+    </select>
+    <div class="hint aviso hidden" id="cAvisoTodas">
+      Este modo <b>troca a categoria até de itens já conferidos</b> quando ela for diferente da planilha.
+      Use com o filtro “Descrição contém” (ex.: ROSCAVEL) e confira a simulação antes.
+    </div>
+    <div class="filtros4 mt">
+      <div><label for="cBusca">Descrição contém</label><input id="cBusca" type="text" placeholder="ex.: ROSCAVEL"></div>
+      <div><label for="cMes">Mês</label><input id="cMes" type="month"></div>
+      <div><label for="cLotacao">Cód. escola</label><input id="cLotacao" type="text" inputmode="numeric" placeholder="todas"></div>
+      <div><label for="cLimite">Limite de itens</label><input id="cLimite" type="number" min="1" placeholder="ex.: 50 p/ testar"></div>
+    </div>
+    <div class="hint">Campos opcionais, podem ser combinados. A descrição usa a mesma busca da tela de despesas do SISGI; deixe o mês vazio para pegar todos os meses.</div>
+  </div>
+
+  <div class="card">
+    <h3>3. Sistema SISGI</h3>
+    <label for="cUrl">Endereço da lista de despesas</label>
+    <input id="cUrl" type="text" value="{{ url_sisgi }}" placeholder="Digite aqui o endereço do sistema (http://...)">
+    <div class="hint">Confira se é o de homologação ou o de produção. Só são alterados itens dentro do que o seu usuário pode ver no SISGI.</div>
+  </div>
+
+  <div class="notice">
+    Ao executar, uma <b>janela do Google Chrome</b> abre no SISGI. <b>Faça o login você mesmo</b> nela — o programa continua sozinho.
+    Ele lê os itens, escolhe a categoria pela planilha e grava pelo próprio SISGI. Itens que a planilha não reconhece
+    <b>não são alterados</b>. Ao final, um <b>relatório em Excel</b> mostra item por item o que foi feito.
+    <br><b>Dica:</b> rode primeiro com <b>“Apenas simular”</b> e confira o relatório.
+  </div>
+  <div class="err-box" id="cErro" role="alert"></div>
+  <div class="actions">
+    <button id="cRun" class="primary" type="button">▶ Categorizar</button>
+    <button id="cStop" class="danger hidden" type="button">■ Parar</button>
+    <label class="chk"><input id="cSimular" type="checkbox" checked> Apenas simular (lê o SISGI e gera o relatório, sem gravar)</label>
+  </div>
+
+  <section id="cProg" class="hidden">
+    <h2>Andamento da categorização</h2>
+    <span class="pill" id="cStatus">—</span>
+    <div class="bar"><div id="cBarra"></div></div>
+    <div class="stats">
+      <div class="stat"><b id="cProc">0</b><span>processados / <span id="cTotal">0</span></span></div>
+      <div class="stat k"><b id="cOk">0</b><span id="cOkTxt">gravados</span></div>
+      <div class="stat"><b id="cEx">0</b><span>sem regra (não alterados)</span></div>
+      <div class="stat"><b id="cInv">0</b><span>divergentes (não alterados)</span></div>
+      <div class="stat"><b id="cCor">0</b><span>já estavam corretos</span></div>
+      <div class="stat f"><b id="cFal">0</b><span>com erro</span></div>
+      <div class="stat"><b id="cTempo">0:00</b><span>tempo decorrido</span></div>
+    </div>
+    <div class="console" id="cConsole" aria-live="polite"></div>
+    <div class="fails hidden" id="cFailsBox">
+      <b>Itens com erro</b> — continuam como estavam no SISGI.
+      <table>
+        <thead><tr><th>ID</th><th>Descrição</th><th>Erro</th></tr></thead>
+        <tbody id="cFailsBody"></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button id="cRel" type="button" class="hidden">📊 Abrir relatório</button>
+      <button id="cAbrir" type="button" class="hidden">📂 Abrir pasta dos relatórios</button>
+    </div>
+  </section>
+
+  <div class="modal" id="ajudaItens" role="dialog" aria-modal="true" aria-labelledby="ajudaItensTit">
+    <div class="dlg ajuda">
+      <div class="dlg-topo" id="ajudaItensTit">Ajuda - 2. Quais itens</div>
+      <div class="dlg-texto">
+        <p>Este card escolhe <b>quais itens das notas</b> o programa vai ler no SISGI. Para cada item lido, ele procura
+          na planilha (card 1) uma palavra-chave que apareça na descrição do produto e decide a categoria e a subcategoria.
+          Item que nenhuma palavra-chave reconhece <b>nunca é alterado</b>.</p>
+
+        <h4>Itens do SISGI: as 4 opções</h4>
+        <table>
+          <thead><tr><th style="width:26%">Opção</th><th>Quais itens lê</th><th>O que faz</th></tr></thead>
+          <tbody>
+            <tr><td><b>Sem categoria</b><br><small>(o uso normal)</small></td>
+              <td>Itens que ainda não têm categoria: em geral, as notas recém-importadas.</td>
+              <td>Grava a categoria e a subcategoria da planilha.</td></tr>
+            <tr><td><b>Sem subcategoria</b></td>
+              <td>Itens que já têm categoria, mas falta a subcategoria.</td>
+              <td>Completa a subcategoria, desde que a planilha indique a <b>mesma categoria</b>. Se indicar outra, o item fica como está e aparece como <i>divergente</i> no relatório.</td></tr>
+            <tr><td><b>Sugeridas pelo SISGI</b></td>
+              <td>Itens que o SISGI preencheu sozinho (copiando o último item igual), mas que ninguém conferiu.</td>
+              <td>Se a planilha concorda, <b>confirma</b> a sugestão. Se a categoria é a mesma e só a subcategoria difere
+                (ex.: MUSC BOVINO sugerido em CARNES), <b>corrige a subcategoria</b> pela planilha.
+                Se a planilha indica <b>outra categoria</b>, o item fica como está e aparece como <i>divergente</i>.</td></tr>
+            <tr><td><b>Corrigir todos os itens</b></td>
+              <td>Todos os itens, inclusive os já conferidos.</td>
+              <td>A <b>planilha prevalece</b>: troca a categoria de qualquer item diferente da planilha, completa os que faltam e confirma as sugestões iguais. Itens já corretos ficam como estão.</td></tr>
+          </tbody>
+        </table>
+        <div class="atencao"><b>Cuidado com “Corrigir todos os itens”:</b> ele altera até o que alguém já conferiu à mão.
+          Serve para consertar erros antigos (ex.: <i>TE ROSCAVEL</i> lançado como alimento). Use sempre junto com
+          <b>Descrição contém</b> e rode antes com <b>Apenas simular</b>.</div>
+
+        <h4>Filtros (opcionais, podem ser combinados)</h4>
+        <ul>
+          <li><b>Descrição contém:</b> só os itens com esse texto na descrição (ex.: ROSCAVEL). Usa a mesma busca da tela de despesas do SISGI.</li>
+          <li><b>Mês:</b> só as notas desse mês de emissão. Use um mês por vez quando houver muitos itens, para o programa não ficar lento.
+            Vazio = todos os meses. <i>Atenção: um item fora do mês escolhido não é lido, mesmo que a planilha tenha regra para ele.</i></li>
+          <li><b>Cód. escola:</b> só uma escola (código da lotação). Vazio = todas as escolas que o seu usuário vê.</li>
+          <li><b>Limite de itens:</b> para no número informado (ex.: 50). Bom para um primeiro teste.</li>
+        </ul>
+
+        <h4>Exemplos</h4>
+        <ul>
+          <li>Notas de novembro recém-importadas: <b>Sem categoria</b> + Mês = 11/2026.</li>
+          <li>Corrigir um produto lançado errado: <b>Corrigir todos os itens</b> + Descrição contém = ROSCAVEL + <b>Apenas simular</b>; confira o relatório e depois rode gravando.</li>
+          <li>Conferir o que o SISGI sugeriu numa escola: <b>Sugeridas pelo SISGI</b> + Cód. escola.</li>
+        </ul>
+
+        <h4>No relatório (Excel)</h4>
+        <ul>
+          <li><b>Sem regra:</b> nenhuma palavra-chave reconheceu o item. Acrescente a palavra na planilha.</li>
+          <li><b>Divergente:</b> a planilha indica outra categoria e o modo escolhido não deixa trocar. Confira quem está certo.</li>
+          <li><b>Já estava correto:</b> nada a fazer.</li>
+        </ul>
+      </div>
+      <div class="dlg-botoes"><span class="espaco"></span><button id="ajudaItensOk" type="button" class="primary">Entendi</button></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/categorizar.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,13 @@
+/* Estilos só da página "Baixar XML". A base (cartões, botões, andamento) vem do importar_xml.css. */
+.baixar select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: white; color: var(--text); font: inherit; }
+.baixar select:focus { outline: 2px solid var(--brand-light); outline-offset: 1px; }
+
+/* Opções avançadas: cartão que abre e fecha */
+.baixar .avancadas summary { color: var(--brand-dark); font-weight: bold; cursor: pointer; }
+.baixar .filtros3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.baixar .fails td:nth-child(2) { font-family: Consolas, monospace; font-size: 12.5px; }
+.baixar #bProg > button { margin-top: 4px; }
+
+@media (max-width: 720px) {
+  .baixar .filtros3 { grid-template-columns: 1fr; }
+}

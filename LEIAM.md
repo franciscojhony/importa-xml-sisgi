@@ -56,6 +56,35 @@ python -m venv .venv
 
 Na primeira vez, teste na homologação com um limite pequeno de arquivos.
 
+## Baixar XML pela chave de acesso
+
+Antes de importar, a página **Baixar XML** (<http://127.0.0.1:5000/baixar_xml>) baixa os XMLs do site consultadanfe.com a partir das chaves de acesso de uma planilha.
+
+1. Escolha a planilha (.xlsx, .xlsm ou .csv) e confirme a coluna da chave (o programa sugere a que tem chaves de 44 dígitos).
+2. Informe a linha inicial e a final. A linha 1 é a primeira nota; o cabeçalho não conta.
+3. Escolha a pasta onde salvar os XMLs. Cada um é salvo como `<chave>.xml`, e as chaves já baixadas nessa pasta são puladas.
+4. Clique em **Baixar**. Uma janela do Chrome abre sozinha. Não a feche. Se aparecer a verificação anti-robô (Cloudflare), resolva na própria janela.
+
+- Rode em lotes pequenos (30 a 50 notas). As pausas entre as notas ficam em **Opções avançadas**.
+- Para tentar de novo só as que falharam, execute o mesmo intervalo outra vez.
+- **Apenas simular** mostra o que seria baixado, sem abrir o Chrome.
+- O site gratuito só entrega notas recentes (cerca de 3 meses), limita a quantidade por dia, e o XML gerado não tem validade fiscal.
+- Depois, use a mesma pasta na página **Importar XML**: se ela ainda não tiver uma pasta salva, já vem com a do download.
+
+## Categorizar no SISGI
+
+Depois de importar as notas, a página **Categorizar** (<http://127.0.0.1:5000/categorizar>) dá categoria e subcategoria aos itens pela **descrição do produto**, usando a planilha `categorias_despesas.xlsx`, na pasta do programa.
+
+1. **Planilha:** cada linha da aba *PALAVRAS-CHAVE* diz "se a descrição tiver esta palavra, use esta categoria e subcategoria". Clique em **Abrir no Excel** para editar (a aba *LEIA-ME* explica as regras), salve, feche e clique em **Conferir**. Em **Testar uma descrição** você vê qual categoria uma descrição receberia. Não renomeie nem mova o arquivo.
+   - **Nova palavra-chave:** informe a palavra, escolha a categoria e a subcategoria (as listas vêm da aba *CATEGORIAS*) e clique em **Adicionar**. A planilha precisa estar fechada no Excel. Palavra-chave repetida não é gravada.
+2. **Quais itens:** *Sem categoria* (o normal), *Sem subcategoria*, *Sugeridas pelo SISGI* ou *Corrigir todos os itens*. O botão **Ajuda** explica cada opção. Dá para filtrar por descrição, mês e escola, e limitar a quantidade.
+3. Clique em **Categorizar** e faça o login na janela do Chrome. O programa lê os itens, escolhe a categoria e grava pelo próprio SISGI, com o seu usuário.
+
+- **"Apenas simular" vem marcado:** lê o SISGI e gera o relatório sem gravar nada. Confira antes de gravar.
+- Itens que nenhuma palavra-chave reconhece **não são alterados**.
+- Cada execução gera um relatório Excel em `relatorios_categorizacao/`, com o que foi feito item por item e, na aba *SEM REGRA*, as descrições não reconhecidas.
+- Só uma automação roda por vez: enquanto houver um download, uma importação ou uma categorização em andamento, as outras não começam.
+
 ## Cuidados
 
 - **Resposta do SISGI não significa sucesso.** Um lote é registrado como enviado quando o SISGI responde, mesmo que a resposta seja uma mensagem de erro. Leia as linhas `SISGI: ...` no andamento.
@@ -63,7 +92,7 @@ Na primeira vez, teste na homologação com um limite pequeno de arquivos.
 - **Para reenviar arquivos**, apague os nomes deles do `sisgi_importados.txt`, que fica na pasta dos XMLs. Para reenviar todos, marque **Reenviar também os já enviados**.
 - **Não altere arquivos `.py` durante uma importação.** O Flask está em modo de depuração, reinicia quando o código muda e interrompe o envio.
 - **Use somente no próprio computador.** A aplicação não tem login e permite navegar pelas pastas da máquina. Não a publique na internet nem na rede.
-- **Não envie XMLs reais para o repositório.** Eles contêm dados fiscais.
+- **Não envie XMLs reais nem os relatórios de categorização para o repositório.** Eles contêm dados fiscais.
 
 ## Configuração opcional
 
@@ -72,6 +101,7 @@ Variáveis de ambiente:
 | Variável | Para que serve |
 |---|---|
 | `NFE_SISGI_URL` | Endereço padrão da lista de despesas do SISGI |
+| `NFE_SITE_URL` | Site usado pela página Baixar XML (padrão: `https://consultadanfe.com/`) |
 | `NFE_CHROME_BINARY` | Caminho do Chrome, se ele não for encontrado automaticamente |
 | `NFE_CHROMEDRIVER` | Caminho do ChromeDriver, se não quiser usar o que o Selenium obtém |
 | `NFE_HEADLESS` | Com o valor `1`, abre o Chrome invisível. Só para testes automatizados, pois impede o login manual |
@@ -81,12 +111,16 @@ Variáveis de ambiente:
 | Caminho | Conteúdo |
 |---|---|
 | `app.py` | Inicia o Flask e define as páginas |
+| `download_xml.py` | Rotas `/api/baixar/...`, leitura da planilha de chaves e download pelo consultadanfe.com |
 | `importacao_sisgi.py` | Rotas `/api/...`, leitura dos XMLs e automação do Chrome |
+| `categorizacao_sisgi.py` | Rotas `/api/cat/...` e automação da categorização |
+| `categorizador.py` | Regras de palavras-chave e leitura/gravação da planilha |
+| `categorias_despesas.xlsx` | Planilha de palavras-chave usada na categorização |
 | `templates/` | Páginas HTML |
 | `static/` | CSS e JavaScript |
 | `requirements.txt` | Dependências do Python |
 
-As páginas Início, Sobre e Contato ainda são modelos. O formulário de contato não salva nem envia as mensagens.
+As páginas Sobre e Contato ainda são modelos. O formulário de contato não salva nem envia as mensagens.
 
 ## Como adaptar para outro sistema
 

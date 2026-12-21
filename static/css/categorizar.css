@@ -1,0 +1,42 @@
+/* Estilos só da página "Categorizar". A base (cartões, botões, andamento) vem do importar_xml.css. */
+.categorizar select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: white; color: var(--text); font: inherit; }
+.categorizar select:focus { outline: 2px solid var(--brand-light); outline-offset: 1px; }
+.categorizar select:disabled { background: #f4f7fb; color: var(--text-3); }
+.categorizar h4 { margin-bottom: 8px; color: var(--brand-dark); font-size: 15px; }
+.categorizar h4 small { color: var(--text-3); font-weight: normal; }
+.categorizar .hint.aviso { color: var(--warn); }
+
+/* Card 1: planilha e botões na mesma linha */
+.categorizar .planrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.categorizar .planrow .file-ok { flex: 1 1 320px; }
+.categorizar .novaregra { display: grid; grid-template-columns: 1.2fr 1fr 1.3fr; gap: 12px; }
+.categorizar .link-btn { padding: 0; border: none; background: none; color: var(--brand); font-weight: normal; text-decoration: underline; }
+.categorizar .link-btn:hover:not(:disabled) { color: var(--brand-light); }
+
+/* Card 2: filtros lado a lado e botão de ajuda no título */
+.categorizar .filtros4 { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; }
+.categorizar h3.com-botao { display: flex; align-items: center; gap: 10px; }
+.categorizar .btn-ajuda { margin-left: auto; padding: 4px 12px; border-radius: 999px; font-size: 13px; }
+
+/* Andamento: botões do relatório */
+.categorizar #cProg .actions { margin-top: 4px; }
+
+/* Janela de ajuda */
+.categorizar .dlg.ajuda { width: min(930px, 100%); max-height: min(560px, 90vh); }
+.categorizar .dlg-texto { padding: 16px 22px; overflow: auto; font-size: 14px; }
+.categorizar .dlg-texto p { margin-top: 0; }
+.categorizar .dlg-texto h4 { margin: 16px 0 6px; }
+.categorizar .dlg-texto ul { margin: 4px 0 8px; padding-left: 20px; }
+.categorizar .dlg-texto table { width: 100%; margin: 6px 0 10px; border-collapse: collapse; font-size: 13px; }
+.categorizar .dlg-texto th,
+.categorizar .dlg-texto td { padding: 6px 8px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+.categorizar .dlg-texto th { background: #f4f7fb; color: var(--brand-dark); }
+.categorizar .atencao { margin: 8px 0; padding: 8px 12px; border-left: 4px solid var(--warn); border-radius: 6px; background: var(--warn-bg); }
+
+@media (max-width: 900px) {
+  .categorizar .filtros4 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .categorizar .novaregra,
+  .categorizar .filtros4 { grid-template-columns: 1fr; }
+}
