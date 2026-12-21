@@ -72,6 +72,30 @@ body {
 .lateral a:hover { background: rgba(255, 255, 255, 0.08); }
 .lateral a.ativo { background: rgba(255, 255, 255, 0.16); font-weight: bold; }
 
+/* Botão "Encerrar aplicação": mesmo visual dos links, com destaque vermelho no hover */
+.item-encerrar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 13px 14px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  background: none;
+  color: #ffb3b3;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.item-encerrar:hover { background: rgba(220, 53, 69, 0.35); color: white; }
+.item-encerrar:disabled { opacity: 0.6; cursor: wait; }
+
+/* Tela mostrada depois que a aplicação é encerrada */
+.encerrada { max-width: 480px; margin: 15vh auto; padding: 0 20px; font-family: Arial, sans-serif; text-align: center; color: #003366; }
+.encerrada p { color: #555; }
+
 .icone {
   flex-shrink: 0;
   width: 20px;
@@ -95,7 +119,8 @@ body {
 .menu-recolhido .lateral-marca,
 .menu-recolhido .lateral .texto,
 .menu-recolhido .lateral-logo { display: none; }
-.menu-recolhido .lateral a    { justify-content: center; }
+.menu-recolhido .lateral a,
+.menu-recolhido .item-encerrar { justify-content: center; }
 .menu-recolhido .botao-menu   { right: 21px; }
 .menu-recolhido .seta         { transform: rotate(180deg); }
 .menu-recolhido .lateral      { cursor: pointer; }  /* clicar no menu recolhido reabre */
@@ -117,7 +142,8 @@ body {
   .lateral-marca,
   .lateral .texto,
   .lateral-logo { display: none; }
-  .lateral a { justify-content: center; padding: 14px 8px; }
+  .lateral a,
+  .item-encerrar { justify-content: center; padding: 14px 8px; }
   .botao-menu { top: 15px; right: 13px; }
   .seta { transform: rotate(180deg); }
   .lateral { cursor: pointer; }
@@ -127,7 +153,8 @@ body {
   :root.menu-aberto .lateral-marca { display: flex; }
   :root.menu-aberto .lateral .texto { display: inline; }
   :root.menu-aberto .lateral-logo { display: flex; }
-  :root.menu-aberto .lateral a { justify-content: flex-start; padding: 13px 14px; }
+  :root.menu-aberto .lateral a,
+  :root.menu-aberto .item-encerrar { justify-content: flex-start; padding: 13px 14px; }
   :root.menu-aberto .botao-menu { right: 10px; }
   :root.menu-aberto .seta { transform: none; }
 

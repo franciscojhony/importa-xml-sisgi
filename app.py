@@ -1,4 +1,7 @@
-from flask import Flask, render_template, request
+import os
+import threading
+
+from flask import Flask, jsonify, render_template, request
 
 from categorizacao_sisgi import categorizacao
 from download_xml import download
@@ -48,6 +51,15 @@ def contato():
         return render_template("contato.html", enviado=True, nome=nome, mensagem=mensagem)
 
     return render_template("contato.html")
+
+# encerra o servidor (botão "Encerrar aplicação" do menu lateral)
+@app.route("/api/encerrar", methods=["POST"])
+def encerrar():
+    # espera um pouco antes de sair, para a resposta chegar ao navegador.
+    # os._exit encerra o processo na hora; com debug=True o processo que vigia
+    # as mudanças nos arquivos também termina, porque a saída não é a de "reiniciar" (código 3).
+    threading.Timer(0.5, lambda: os._exit(0)).start()
+    return jsonify(ok=True)
 
 
 if __name__ == "__main__":

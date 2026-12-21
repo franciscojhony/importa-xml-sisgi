@@ -16,7 +16,7 @@ botaoMenu.addEventListener("click", function () {
 
 // Com o menu recolhido, clicar em qualquer espaço dele (fora dos links) reabre o menu
 document.querySelector(".lateral").addEventListener("click", function (evento) {
-  if (evento.target.closest("a, #botaoMenu")) return;
+  if (evento.target.closest("a, button")) return;
   if (celular.matches) {
     raiz.classList.add("menu-aberto");
   } else if (raiz.classList.contains("menu-recolhido")) {
@@ -35,4 +35,30 @@ document.addEventListener("click", function (evento) {
 // Ao voltar para a tela grande, desfaz o menu aberto do celular
 celular.addEventListener("change", function () {
   raiz.classList.remove("menu-aberto");
+});
+
+// Encerra a aplicação: desliga o servidor Flask e avisa que a aba pode ser fechada
+const botaoEncerrar = document.getElementById("botaoEncerrar");
+
+botaoEncerrar.addEventListener("click", async function () {
+  const certeza = confirm(
+    "Encerrar a aplicação?\n\nO servidor será desligado e qualquer processo em andamento será interrompido."
+  );
+  if (!certeza) return;
+
+  botaoEncerrar.disabled = true;
+  try {
+    await fetch("/api/encerrar", { method: "POST" });
+  } catch (erro) {
+    // se o servidor cair antes de responder, a aplicação foi encerrada do mesmo jeito
+  }
+
+  document.title = "Aplicação encerrada";
+  document.body.style.display = "block";  // tira o layout em grade (menu + conteúdo)
+  document.body.innerHTML =
+    '<div class="encerrada">' +
+    "<h2>Aplicação encerrada</h2>" +
+    "<p>O servidor foi desligado. Pode fechar esta aba.</p>" +
+    "<p>Para usar de novo, abra o arquivo <b>iniciar.bat</b>.</p>" +
+    "</div>";
 });
