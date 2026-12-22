@@ -14,8 +14,8 @@
 # Empresa: Nome da empresa
 # Descrição: O que você fazia nesse trabalho.
 
-Período: 2026 - 2026
-Cargo: Analista de Dados
+Período: 2026 - atual
+Cargo: Analista de Dados e Desenvolvedor Web (PHP)
 Empresa: Secretaria de Estado de Educação de Mato Grosso (SEDUC-MT)
 Descrição: Desenvolvimento de aplicações web em PHP integradas a banco de dados SQL Server. Criação de dashboards interativos no Power BI para apoio à tomada de decisão. Automação de processos e rotinas administrativas com Python e Flask.
 
