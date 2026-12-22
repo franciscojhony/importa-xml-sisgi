@@ -16,15 +16,20 @@
 
 Período: 2026 - 2026
 Cargo: Analista de Dados
+Empresa: Secretaria de Estado de Educação de Mato Grosso (SEDUC-MT)
+Descrição: Desenvolvimento de aplicações web em PHP integradas a banco de dados SQL Server. Criação de dashboards interativos no Power BI para apoio à tomada de decisão. Automação de processos e rotinas administrativas com Python e Flask.
+
+Período: 2026 - 2026
+Cargo: Analista de Dados
 Empresa: Domani Distribuidora de Veículos (Concessionária Fiat)
-Descrição: Desenvolve, modela e acompanha dashboards interativos para a análise de vendas de veículos novos e de indicadores de pós-venda, com Power BI, SQL e Python.
+Descrição: Desenvolvimento, modelagem e acompanhamento de dashboards interativos no Power BI para análise de vendas de veículos novos e de indicadores de pós-venda. Extração e tratamento de dados com SQL e Python.
 
 Período: 2021 - 2026
 Cargo: Analista de Suporte de TI
 Empresa: Domani Distribuidora de Veículos (Concessionária Fiat)
-Descrição: Suporte de TI corporativo com atendimento direto aos usuários, gestão técnica do sistema comercial NBS, manutenção de redes, servidores e infraestrutura local, e controle de acessos.
+Descrição: Suporte técnico corporativo com atendimento direto aos usuários. Administração do sistema de gestão comercial NBS. Manutenção de redes, servidores e infraestrutura local. Gestão de acessos e permissões de usuários.
 
 Período: 2008 - 2014
 Cargo: Técnico de Manutenção em Informática
 Empresa: Usefix - Comércio de Soldas e Fixação
-Descrição: Instalação de hardware, implantação de software de gestão, modelagem inicial da rede lógica de dados e administração de usuários.
+Descrição: Instalação e manutenção de hardware. Implantação de software de gestão empresarial. Estruturação da rede lógica de dados e administração de contas de usuários.
