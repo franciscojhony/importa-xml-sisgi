@@ -1,9 +1,87 @@
 {% extends "base.html" %}
 
-{% block titulo %}Sobre mim{% endblock %}
+{% block titulo %}Sobre o desenvolvedor{% endblock %}
+
+{% block estilos %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/sobre.css') }}">
+{% endblock %}
 
 {% block conteudo %}
-  <h1>Sobre mim</h1>
-  <p>Escreva aqui um parágrafo sobre você.</p>
-  <a href="https://developer.mozilla.org/pt-BR/">Acessar o MDN</a>
+<div class="sobre">
+
+  <!-- Apresentação -->
+  <section class="perfil">
+    <img class="perfil-foto" src="{{ url_for('static', filename='imagens/perfil_jhony.jpeg') }}" alt="Foto de Francisco Jhony">
+    <div class="perfil-texto">
+      <span class="selo">Quem desenvolveu este projeto</span>
+      <h1>Francisco Jhony Leal e Silva</h1>
+      <p class="perfil-cargo">Analista de Dados · BI - Várzea Grande, MT</p>
+      <p>
+        Profissional de Tecnologia da Informação com experiência na criação de relatórios analíticos
+        e painéis dinâmicos no <b>Power BI</b>. Usa lógica de banco de dados e linguagens como
+        <b>Python</b> e <b>SQL</b> para automatizar consultas e processos, como as automações
+        de notas fiscais reunidas neste sistema.
+      </p>
+      <div class="perfil-acoes">
+        <a class="botao primario" href="https://astecvirtual.com.br/pdf/curriculo_jhony.pdf" target="_blank" rel="noopener">Baixar currículo (PDF)</a>
+        <a class="botao" href="https://astecvirtual.com.br/perfil_jhony" target="_blank" rel="noopener">Ver perfil no astecvirtual</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competências -->
+  <section>
+    <h2>Competências e habilidades</h2>
+    <ul class="etiquetas">
+      <li>Power BI</li>
+      <li>Linguagem SQL</li>
+      <li>Linguagem Python</li>
+      <li>Desenvolvimento PHP</li>
+      <li>Ambiente Oracle</li>
+    </ul>
+  </section>
+
+  <div class="colunas">
+    <!-- Experiência -->
+    <section>
+      <h2>Experiência profissional</h2>
+      <!-- As experiências vêm do arquivo experiencias.txt, na pasta do projeto -->
+      <ol class="linha-tempo">
+        {% for exp in experiencias %}
+        <li>
+          {% if exp.periodo %}<span class="periodo">{{ exp.periodo }}</span>{% endif %}
+          {% if exp.cargo %}<b>{{ exp.cargo }}</b>{% endif %}
+          {% if exp.empresa %}<span class="empresa">{{ exp.empresa }}</span>{% endif %}
+          {% if exp.descricao %}<p>{{ exp.descricao }}</p>{% endif %}
+        </li>
+        {% else %}
+        <li><p>Nenhuma experiência cadastrada no arquivo experiencias.txt.</p></li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <div>
+      <!-- Formação -->
+      <section>
+        <h2>Formação acadêmica</h2>
+        <ul class="cartoes">
+          <li><b>Superior de Tecnologia em Ciência de Dados</b><span>Anhanguera · conclusão em 2026</span></li>
+          <li><b>MBA em Finanças com Ênfase em Mercado de Capitais</b><span>Unopar · conclusão em 2021</span></li>
+          <li><b>Bacharelado em Turismo</b><span>UNEMAT · conclusão em 2007</span></li>
+        </ul>
+      </section>
+
+      <!-- Contato -->
+      <section>
+        <h2>Contato</h2>
+        <ul class="cartoes">
+          <li><b>E-mail</b><a href="mailto:franciscojhony@gmail.com">franciscojhony@gmail.com</a></li>
+          <li><b>Telefone</b><a href="tel:+5565992738847">(65) 99273-8847</a></li>
+          <li><b>Site</b><a href="https://astecvirtual.com.br" target="_blank" rel="noopener">astecvirtual.com.br</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+</div>
 {% endblock %}

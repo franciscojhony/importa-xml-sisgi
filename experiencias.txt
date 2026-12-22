@@ -1,0 +1,30 @@
+# Experiências profissionais exibidas na página Sobre.
+#
+# Como usar:
+# - Cada experiência é um bloco com as linhas Período, Cargo, Empresa e Descrição.
+# - Deixe uma linha em branco entre um bloco e outro.
+# - A página mostra os blocos na ordem deste arquivo: coloque a mais recente primeiro.
+# - Linhas que começam com # são comentários e não aparecem na página.
+# - Depois de salvar, basta recarregar a página Sobre (F5).
+#
+# Modelo para copiar:
+#
+# Período: 2015 - 2021
+# Cargo: Seu cargo
+# Empresa: Nome da empresa
+# Descrição: O que você fazia nesse trabalho.
+
+Período: 2026 - 2026
+Cargo: Analista de Dados
+Empresa: Domani Distribuidora de Veículos (Concessionária Fiat)
+Descrição: Desenvolve, modela e acompanha dashboards interativos para a análise de vendas de veículos novos e de indicadores de pós-venda, com Power BI, SQL e Python.
+
+Período: 2021 - 2026
+Cargo: Analista de Suporte de TI
+Empresa: Domani Distribuidora de Veículos (Concessionária Fiat)
+Descrição: Suporte de TI corporativo com atendimento direto aos usuários, gestão técnica do sistema comercial NBS, manutenção de redes, servidores e infraestrutura local, e controle de acessos.
+
+Período: 2008 - 2014
+Cargo: Técnico de Manutenção em Informática
+Empresa: Usefix - Comércio de Soldas e Fixação
+Descrição: Instalação de hardware, implantação de software de gestão, modelagem inicial da rede lógica de dados e administração de usuários.

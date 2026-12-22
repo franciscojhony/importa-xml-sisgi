@@ -1,0 +1,124 @@
+/* Estilos só da página Sobre. Tudo começa com .sobre para não afetar as outras páginas. */
+.sobre {
+  --brand: #003366; --brand-dark: #00264d; --accent: #2dd4bf;
+  --text: #101418; --text-2: #5b6672; --border: #dde4ec; --fundo: #f4f7fb;
+  --sombra: 0 2px 8px rgba(0, 51, 102, 0.08);
+  width: 100%;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.sobre * { box-sizing: border-box; }
+.sobre section { margin-bottom: 36px; }
+.sobre h2 { margin: 0 0 14px; color: var(--brand); font-size: 21px; }
+
+/* Apresentação */
+.sobre .perfil {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+  padding: 36px 40px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(45, 212, 191, 0.18), transparent 45%),
+    linear-gradient(135deg, #003366 0%, #00264d 100%);
+  color: white;
+  box-shadow: 0 10px 30px rgba(0, 38, 77, 0.22);
+}
+.sobre .perfil-foto {
+  width: 200px;
+  height: 200px;
+  border: 4px solid rgba(45, 212, 191, 0.6);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.sobre .selo {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border: 1px solid rgba(45, 212, 191, 0.5);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sobre .perfil h1 { margin: 0 0 4px; font-size: 28px; line-height: 1.25; }
+.sobre .perfil-cargo { margin: 0 0 14px; color: var(--accent); font-weight: bold; }
+.sobre .perfil p { color: #d3e2f0; font-size: 16px; }
+.sobre .perfil p b { color: white; }
+.sobre .perfil-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+.sobre .botao {
+  display: inline-block;
+  padding: 11px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.sobre .botao:hover { border-color: white; background: rgba(255, 255, 255, 0.08); }
+.sobre .botao.primario { border-color: var(--accent); background: var(--accent); color: var(--brand-dark); }
+.sobre .botao.primario:hover { background: #5eead4; }
+
+/* Competências */
+.sobre .etiquetas { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sobre .etiquetas li {
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--fundo);
+  color: var(--brand-dark);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Duas colunas: experiência | formação e contato */
+.sobre .colunas { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 36px; }
+
+/* Linha do tempo */
+.sobre .linha-tempo { margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--border); list-style: none; }
+.sobre .linha-tempo li { position: relative; margin-bottom: 24px; }
+.sobre .linha-tempo li::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -29px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 2px var(--brand);
+}
+.sobre .linha-tempo b { display: block; color: var(--brand); font-size: 16px; }
+.sobre .periodo { color: var(--text-2); font-size: 13px; font-weight: bold; }
+.sobre .empresa { display: block; color: var(--text-2); font-size: 14px; }
+.sobre .linha-tempo p { margin: 6px 0 0; }
+
+/* Cartões de formação e contato */
+.sobre .cartoes { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sobre .cartoes li {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  box-shadow: var(--sombra);
+}
+.sobre .cartoes b { color: var(--brand); }
+.sobre .cartoes span { color: var(--text-2); font-size: 14px; }
+.sobre .cartoes a { color: var(--brand-dark); }
+
+@media (max-width: 860px) {
+  .sobre .perfil { grid-template-columns: 1fr; justify-items: center; padding: 28px 22px; text-align: center; }
+  .sobre .perfil-foto { width: 160px; height: 160px; }
+  .sobre .perfil-acoes { justify-content: center; }
+  .sobre .colunas { grid-template-columns: 1fr; gap: 0; }
+}
